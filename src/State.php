@@ -20,7 +20,7 @@ use const JSON_PRETTY_PRINT;
 /** @api */
 final readonly class State
 {
-    public static function initialize(): State
+    public static function initialize(): self
     {
         return new ObjectMapperUsingReflection()->hydrateObject(
             self::class,
@@ -36,7 +36,7 @@ final readonly class State
         );
     }
 
-    public static function deserialize(string $json): State
+    public static function deserialize(string $json): self
     {
         $state = json_decode($json, true);
 
@@ -50,7 +50,7 @@ final readonly class State
         );
     }
 
-    public static function serialize(State $state): string
+    public static function serialize(self $state): string
     {
         $json = json_encode(
             new ObjectMapperUsingReflection()->serializeObject($state),
